@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -11,19 +11,23 @@ repos:
       - id: check-merge-conflict
       - id: detect-private-key
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.4.0
+  # Use the locked development tools, including their security constraints.
+  - repo: local
     hooks:
       - id: ruff
+        name: ruff
+        entry: uv run --locked --extra dev ruff check
+        language: system
+        types_or: [python, pyi]
         args: [--fix, --exit-non-zero-on-fix]
       - id: ruff-format
-
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.10.0
-    hooks:
+        name: ruff format
+        entry: uv run --locked --extra dev ruff format
+        language: system
+        types_or: [python, pyi]
       - id: mypy
-        additional_dependencies:
-          - types-all
-          - pydantic>=2.7.0
-          - typer>=0.12.0
-        args: ["--config-file", "pyproject.toml"]
+        name: mypy
+        entry: uv run --locked --extra dev mypy src/
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]

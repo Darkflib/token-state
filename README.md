@@ -39,3 +39,8 @@ Options:
 ## License
 MIT. See [LICENSE](LICENSE).
 
+## Development and community
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, and
+[SECURITY.md](SECURITY.md) to report vulnerabilities privately.

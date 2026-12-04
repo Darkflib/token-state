@@ -17,7 +17,7 @@ def test_mask_token_masks_middle() -> None:
 def test_parse_token_decodes_jwt_and_sets_status_valid() -> None:
     exp = datetime.now(UTC) + timedelta(minutes=5)
     payload = {"sub": "user", "iss": "tester", "exp": int(exp.timestamp())}
-    token = jwt.encode(payload, key="", algorithm="none")
+    token = jwt.encode(payload, key="test-signing-key-for-fixtures-only", algorithm="HS256")
 
     info = parse_token(
         token,
@@ -34,7 +34,11 @@ def test_parse_token_decodes_jwt_and_sets_status_valid() -> None:
 
 def test_parse_token_marks_expired() -> None:
     exp = datetime.now(UTC) - timedelta(minutes=1)
-    token = jwt.encode({"exp": int(exp.timestamp())}, key="", algorithm="none")
+    token = jwt.encode(
+        {"exp": int(exp.timestamp())},
+        key="test-signing-key-for-fixtures-only",
+        algorithm="HS256",
+    )
 
     info = parse_token(token, metadata={}, platform=Platform.LINUX)
 
